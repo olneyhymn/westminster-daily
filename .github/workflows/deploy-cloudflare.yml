@@ -3,8 +3,16 @@ name: Deploy to Cloudflare Pages
 on:
   push:
     branches: [master]
+  workflow_dispatch:
   schedule:
-    - cron: "0 6 * * *" # 01:00 EST / 02:00 EDT daily
+    # Off the hour to avoid peak Actions load. Both times are after
+    # midnight Eastern and before the 09:00 UTC newsletter.
+    - cron: "23 5 * * *" # Primary: 00:23 EST / 01:23 EDT
+    - cron: "37 7 * * *" # Catch-up if GitHub delays or drops the first run
+
+concurrency:
+  group: westminster-pages-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
