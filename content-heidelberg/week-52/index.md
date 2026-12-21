@@ -39,16 +39,7 @@ What does the word "Amen" signify?
 
 ##### Answer
 
-"Amen" signifies, it shall truly and certainly be: for my prayer is more assuredly heard of God, than I feel in my heart that I desire these things of him. (a)
-			
-
-					(a)
-						
-
-								2 Corinthians 1:20 For all the promises of God in him are yea, and in him Amen, unto the glory of God by us.
-							
-
-								2 Timothy 2:13 If we believe not, yet he abideth faithful: he cannot deny himself.
+"Amen" signifies, it shall truly and certainly be: for my prayer is more assuredly heard of God, than I feel in my heart that I desire these things of him. [^fn129a]
 
 
 
@@ -66,7 +57,9 @@ What does the word "Amen" signify?
 
     Galatians 5:17 For the flesh lusteth against the Spirit, and the Spirit against the flesh: and these are contrary the one to the other: so that ye cannot do the things that ye would.
 
-[^fn127e]: Matthew 26:41 Watch and pray, that ye enter not into temptation: the spirit indeed is willing, but the flesh is weak. Mark 13:33 Take ye heed, watch and pray: for ye know not when the time is.
+[^fn127e]: Matthew 26:41 Watch and pray, that ye enter not into temptation: the spirit indeed is willing, but the flesh is weak.
+
+    Mark 13:33 Take ye heed, watch and pray: for ye know not when the time is.
 
 [^fn127f]: 1 Thessalonians 3:13 To the end he may stablish your hearts unblameable in holiness before God, even our Father, at the coming of our Lord Jesus Christ with all his saints.
 
@@ -85,3 +78,7 @@ What does the word "Amen" signify?
     Jeremiah 33:9 And it shall be to me a name of joy, a praise and an honour before all the nations of the earth, which shall hear all the good that I do unto them: and they shall fear and tremble for all the goodness and for all the prosperity that I procure unto it.
 
     Psalm 115:1 Not unto us, O LORD, not unto us, but unto thy name give glory, for thy mercy, and for thy truth's sake.
+
+[^fn129a]: 2 Corinthians 1:20 For all the promises of God in him are yea, and in him Amen, unto the glory of God by us.
+
+    2 Timothy 2:13 If we believe not, yet he abideth faithful: he cannot deny himself.
