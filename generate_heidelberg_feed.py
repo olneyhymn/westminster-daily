@@ -39,10 +39,11 @@ from bs4 import BeautifulSoup, NavigableString
 URL = "https://reformedconfessions.com/heidelberg-weekly"
 FILENAME = "heidelberg-feed.rss"
 NUMBER_OF_WEEKS = 8  # Number of weeks of content to include in the feed
+EASTERN = pytz.timezone("America/New_York")
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
-from heidelberg_week import week_number_for_date as get_week_number_for_date  # noqa: E402
+from heidelberg_week import first_sunday_of_january, week_number_for_date  # noqa: E402
 
 
 @lru_cache()
@@ -184,16 +185,23 @@ def content(week_num):
     return c
 
 
-def main():
-    """
-    Generate the RSS feed with entries for the last NUMBER_OF_WEEKS weeks.
+def recent_weeks(now):
+    """Return (week number, publication time) pairs, newest first."""
+    day = now.astimezone(EASTERN).date()
+    sunday = day - dt.timedelta(days=(day.weekday() + 1) % 7)
+    weeks = {}
+    while len(weeks) < NUMBER_OF_WEEKS:
+        midnight = dt.datetime.combine(sunday, dt.time.min)
+        week = week_number_for_date(midnight)
+        # On a 53rd Sunday, week 52 keeps its first publication date.
+        published = first_sunday_of_january(sunday.year) + dt.timedelta(weeks=week - 1)
+        weeks.setdefault(week, EASTERN.localize(published))
+        sunday -= dt.timedelta(weeks=1)
+    return list(weeks.items())
 
-    This function:
-    1. Sets up the feed generator with basic metadata
-    2. Iterates through the last NUMBER_OF_WEEKS weeks
-    3. Creates an entry for each week with content and metadata
-    4. Saves the feed to heidelberg-feed.rss
-    """
+
+def build_feed(now):
+    """Build the feed for the supplied instant."""
     # Initialize the feed generator
     fg = FeedGenerator()
     fg.id(f"{URL}/{FILENAME}")
@@ -204,31 +212,9 @@ def main():
     fg.link(href=f"{URL}/feed.rss", rel="self")
     fg.language("en")
 
-    # Get current time in Eastern timezone
-    now = dt.datetime.now(tz=pytz.timezone("US/Eastern"))
-
-    # Get current week number
-    current_week = get_week_number_for_date(now)
-
-    # Generate entries for each of the last NUMBER_OF_WEEKS weeks
-    for i in reversed(range(NUMBER_OF_WEEKS)):
-        # Calculate week number (going backwards from current week)
-        week_num = ((current_week - i - 1) % 52) + 1
+    # FeedGenerator prepends entries, so add the oldest one first.
+    for week_num, week_date in reversed(recent_weeks(now)):
         week_fmt = f"{week_num:02d}"
-
-        # Calculate the Sunday date for this week
-        # Find first Sunday of January
-        jan_1 = dt.datetime(now.year, 1, 1, tzinfo=now.tzinfo)
-        days_until_sunday = (6 - jan_1.weekday()) % 7
-        if days_until_sunday == 0 and jan_1.weekday() == 6:
-            first_sunday = jan_1
-        else:
-            first_sunday = jan_1 + dt.timedelta(days=days_until_sunday)
-
-        # Calculate this week's Sunday
-        week_date = first_sunday + dt.timedelta(weeks=week_num - 1)
-        week_date = week_date.replace(hour=0, minute=0, second=0, microsecond=0)
-
         url = f"{URL}/week-{week_fmt}/"
 
         # Create feed entry
@@ -241,8 +227,11 @@ def main():
         fe.updated(week_date)
         fe.published(week_date)
 
-    # Write the RSS feed to file
-    fg.rss_file(FILENAME, pretty=True)
+    return fg
+
+
+def main():
+    build_feed(dt.datetime.now(tz=EASTERN)).rss_file(FILENAME, pretty=True)
 
 
 if __name__ == "__main__":
